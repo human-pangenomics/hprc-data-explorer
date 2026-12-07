@@ -340,15 +340,16 @@ const getFirstNonEmptySearchAllFiltersOption = async (
 const FILTER_CSS_SELECTOR = "#sidebar-positioner";
 
 /**
- * Get a locator for a named filter tag
+ * Get a locator for a named filter tag, by its accessible name "Remove filter: <name>"
  * @param page - a Playwright page object
  * @param filterTagName - the name of the filter tag to search for
  * @returns - a locator for the named filter tag
  */
 const getFilterTagLocator = (page: Page, filterTagName: string): Locator => {
-  return page
-    .locator(FILTER_CSS_SELECTOR)
-    .getByText(filterTagName, { exact: true });
+  return page.locator(FILTER_CSS_SELECTOR).getByRole("button", {
+    exact: true,
+    name: `Remove filter: ${filterTagName}`,
+  });
 };
 
 /**
