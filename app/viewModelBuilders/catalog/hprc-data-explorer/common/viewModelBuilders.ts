@@ -2,7 +2,6 @@ import { ALERT_PROPS } from "@databiosphere/findable-ui/lib/components/common/Al
 import { ViewContext } from "@databiosphere/findable-ui/lib/config/entities";
 import { formatFileSize } from "@databiosphere/findable-ui/lib/utils/formatFileSize";
 import type { LinkProps } from "@mui/material";
-import type { Getter } from "@tanstack/react-table";
 import {
   HPRCDataExplorerAlignment,
   HPRCDataExplorerAnnotation,
@@ -818,8 +817,7 @@ export const buildUcscBrowserUrl = (
   assembly: HPRCDataExplorerAssembly
 ): Pick<React.ComponentProps<typeof C.LinkCell>, "getValue"> => {
   return {
-    // Cast because TanStack's `Getter` is generic, which a plain function can't satisfy.
-    getValue: ((): LinkProps => {
+    getValue: (): LinkProps => {
       if (assembly.ucscBrowserUrl === LABEL.UNSPECIFIED) {
         return { children: LABEL.UNSPECIFIED };
       }
@@ -827,7 +825,7 @@ export const buildUcscBrowserUrl = (
         children: "UCSC Genome Browser",
         href: assembly.ucscBrowserUrl,
       };
-    }) as Getter<LinkProps>,
+    },
   };
 };
 
