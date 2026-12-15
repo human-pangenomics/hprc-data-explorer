@@ -1,8 +1,9 @@
 ## Getting Started
 
-This app requires Node `22.12.0`. If you do not have Node installed, download it from its
+This app requires the Node version in `.nvmrc`. If you do not have Node installed, download it from its
 [website](https://nodejs.org/en/download/package-manager) and use a version manager such as
-[n](https://www.npmjs.com/package/n/v/5.0.1) to select that version.
+[n](https://www.npmjs.com/package/n) (`n auto`) or [nvm](https://github.com/nvm-sh/nvm) (`nvm use`) to select that version.
+`npm install` and `npm ci` fail on any other Node major version.
 
 Once you have Node installed with the correct version, clone the repository using:
 
